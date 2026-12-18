@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Your Shopping Cart</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="/">
+        bhagavan Shopping Store
+    </a>
+
+    <a href="/">Continue Shopping</a>
+</header>
+
+<main class="container">
+
+    <h1>Your Shopping Cart</h1>
+
+    <div th:if="${#lists.isEmpty(cart)}">
+        <h2>Your cart is empty.</h2>
+        <a href="/">Browse Products</a>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(cart)}">
+
+        <div class="cart-row"
+             th:each="item : ${cart}">
+
+            <span th:text="${item.name}">
+                Product
+            </span>
+
+            <strong>
+                ₹<span th:text="${item.price}">0</span>
+            </strong>
+
+        </div>
+
+        <h2>
+            Total: ₹<span th:text="${total}">0</span>
+        </h2>
+
+        <form action="/cart/clear" method="post">
+
+            <button type="submit">
+                Clear Cart
+            </button>
+
+        </form>
+
+        <p>This is a demo. No real payment is collected.</p>
+
+    </div>
+
+</main>
+
+</body>
+</html>
+

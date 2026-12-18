@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>bhagavan Shopping Store</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="/">
+        🛍️ bhagavan Shopping Store
+    </a>
+
+    <a class="cart-link" href="/cart">
+        View Cart (<span th:text="${cartCount}">0</span>)
+    </a>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <p>WELCOME TO OUR STORE</p>
+
+        <h1>Everyday shopping, made simple.</h1>
+
+        <p>Explore useful products at friendly prices.</p>
+
+    </section>
+
+    <h2>Featured Products</h2>
+
+    <section class="products">
+
+        <article class="product-card"
+                 th:each="product : ${products}">
+
+            <div class="product-emoji"
+                 th:text="${product.emoji}">🎧</div>
+
+            <h3 th:text="${product.name}">
+                Product name
+            </h3>
+
+            <p th:text="${product.description}">
+                Description
+            </p>
+
+            <p class="price">
+                ₹<span th:text="${product.price}">0</span>
+            </p>
+
+            <form action="/cart/add" method="post">
+
+                <input type="hidden"
+                       name="productId"
+                       th:value="${product.id}">
+
+                <button type="submit">
+                    Add to Cart
+                </button>
+
+            </form>
+
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+    bhagavan Shopping Store - DevOps Demo Project
+</footer>
+
+</body>
+</html>
+
